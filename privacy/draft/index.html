@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DRAFT Privacy Policy · LiveShot</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    /* Draft-only styles, kept inline so this page never touches the live CSS. */
+    .draft-banner { background: #3a2a00; color: #ffe9a8; border: 2px solid #ffcc00; border-radius: 16px; padding: 16px 20px; margin: 16px 0 32px; font-size: 15px; }
+    .draft-banner strong { color: #fff3cc; }
+    .draft-note { border-left: 4px solid #ffcc00; background: rgba(255, 204, 0, 0.12); padding: 10px 14px; border-radius: 8px; font-size: 14px; margin: 0 0 16px; }
+    .draft-note::before { content: "FOR FERNANDO: "; font-weight: 800; letter-spacing: 0.04em; }
+    .summary { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; margin: 0 0 24px; }
+    .summary h2 { margin: 0 0 12px; padding-top: 0; border-top: none; }
+    .summary ul { margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">Live<span class="dot">Shot</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <div class="draft-banner" role="note">
+      <strong>DRAFT, pending Fernando's review. Not in effect. Not legal advice.</strong>
+      This is a working draft for the LiveShot 1.0 privacy policy (FER-1052), written from what the
+      app's code does as of December 6, 2026. The policy in effect is at <a href="/privacy/">/privacy/</a>.
+      Yellow notes are open questions; remove them before publishing.
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: [to be set when published] · Last updated: [date]</p>
+
+    <p>
+      LiveShot is a tennis scores app for iPhone, made by Fernando Guimaraes ("we", "us").
+      This policy explains what data LiveShot collects, why, who helps us process it, how long
+      we keep it, and how to delete it. If anything is unclear, email
+      <a href="mailto:support@liveshotapp.com">support@liveshotapp.com</a>.
+    </p>
+    <aside class="draft-note">GDPR asks for the controller's identity and contact details. Decide whether to publish a postal or business address here (the EU trader details in App Store Connect are public anyway, F-3), and whether you need an EU/UK representative (GDPR Art. 27). A lawyer can answer the second one quickly.</aside>
+
+    <div class="summary">
+      <h2>The short version</h2>
+      <ul>
+        <li>You don't need an account. LiveShot makes an anonymous one for your iPhone.</li>
+        <li>We collect what the app needs to work: your follows, your settings, push tokens and your time zone.</li>
+        <li>No ads. No tracking across apps or websites. We don't sell your data. We don't collect your location, contacts or advertising ID.</li>
+        <li>AI writes about matches, never about you. We never send your data to the AI service.</li>
+        <li>You can erase your data from the app in one tap.</li>
+      </ul>
+    </div>
+
+    <h2>1. What we collect</h2>
+
+    <h3>1.1 Your anonymous account</h3>
+    <p>The first time you open LiveShot, it creates an account without asking for anything:</p>
+    <ul>
+      <li>A random account ID.</li>
+      <li>A random install ID and a secret, kept in your iPhone's Keychain. Our server stores only a hash of the secret. Neither is Apple's advertising identifier (IDFA) or vendor identifier.</li>
+    </ul>
+    <p>
+      The Keychain entry stays on your iPhone even if you delete the app, so reinstalling
+      reconnects the same account. Deleting the app does not delete your data on our server.
+      To do that, use <strong>Erase data on this iPhone</strong> (section 8).
+    </p>
+
+    <h3>1.2 Sign in with Apple (optional)</h3>
+    <p>Sign in with Apple only syncs your follows and purchases across devices. If you use it, Apple sends us:</p>
+    <ul>
+      <li>A stable Apple user ID for LiveShot.</li>
+      <li>Your email address. You can choose Apple's private relay address instead of your real one.</li>
+      <li>Your name, on your first sign-in only, if you choose to share it.</li>
+      <li>A token we keep so we can cut LiveShot's link to your Apple ID when you delete your account.</li>
+    </ul>
+    <p>
+      If you sign in on an iPhone that already has an anonymous account, we merge the two and keep
+      a record of the old anonymous account ID, so purchases made under it still find you.
+    </p>
+    <aside class="draft-note">We don't email users today (no email provider is wired in). If you plan to, say so here and add the provider to section 3.</aside>
+
+    <h3>1.3 Device details</h3>
+    <ul>
+      <li>Your push notification token and whether it's a test or production token.</li>
+      <li>Live Activity tokens: one that lets us start a Live Activity, and one per match while a Live Activity runs.</li>
+      <li>Your time zone, your language and region setting, and the app version.</li>
+      <li>When the install was first and last seen, and whether Apple has told us a token no longer works.</li>
+    </ul>
+
+    <h3>1.4 What you set up in the app</h3>
+    <ul>
+      <li>The players and tournaments you follow, and the alerts you want for each player.</li>
+      <li>Your alert settings: match start, set results, break points, final results, spoiler-safe wording, quiet hours, time zone, Live Activity auto-start and Daily Digest alerts.</li>
+      <li>Spoiler Mode, your tour preference, appearance and layout choices, and whether you finished onboarding.</li>
+    </ul>
+    <p>
+      The News tab doesn't send your follows anywhere. It filters headlines for your players on your iPhone.
+    </p>
+
+    <h3>1.5 Alert history</h3>
+    <p>
+      We record which alerts we sent to which device, so you never get the same alert twice and we
+      can catch a final result that failed to send.
+    </p>
+
+    <h3>1.6 Purchases (LiveShot Pro)</h3>
+    <p>
+      Apple handles payment. We never see your card or your Apple ID. RevenueCat, our purchase
+      service, tells us your Pro status, plan and expiry date. We keep a copy of each purchase event
+      RevenueCat sends us (product, price, store, country, dates and your LiveShot account ID).
+    </p>
+
+    <h3>1.7 Diagnostics</h3>
+    <ul>
+      <li><strong>Crash and performance reports</strong> (Sentry) from the app and our server: device model, iOS and app version, and what went wrong. We turn off Sentry's personal-data collection and strip push tokens and sign-in secrets before a report leaves the app or our server.</li>
+      <li><strong>Server traces</strong> that show how requests moved through our system, so we can find bugs and slow spots. They can include your internal account ID. We don't put names, emails or push tokens in them.</li>
+    </ul>
+    <aside class="draft-note">Two settings to confirm in the dashboards: (1) Sentry project setting "Prevent Storing of IP Addresses" on, for both projects, so Sentry doesn't keep the IP of the device that sent a report; (2) what the server tracing library records by default (user agent, request path) and the retention in Better Stack. Then adjust the two bullets above if needed.</aside>
+
+    <h3>1.8 Usage analytics (only once enabled)</h3>
+    <p>
+      We plan to use TelemetryDeck, a privacy-focused analytics service, to count how features are
+      used (for example, "paywall opened" or "Spoiler Mode turned on"). The events carry no account
+      ID, name, Apple ID, player or match. TelemetryDeck is not active in the app until we turn it on.
+    </p>
+    <aside class="draft-note">TelemetryDeck isn't integrated on iOS main as of Dec 6 (I-35 / FER-1038 pending; every signal is a span placeholder). Before publishing: confirm it ships in 1.0, check which identifier the SDK sends by default (it sends a hashed, salted user identifier), and match the App Privacy label row "Usage Data → Product Interaction, Not Linked". Delete this section if it doesn't ship.</aside>
+
+    <h3>1.9 IP addresses</h3>
+    <p>
+      Like any internet service, our servers and our image server see your device's IP address when
+      the app connects. We use it briefly to limit abuse (for example, too many new accounts from one
+      address) and we don't store it with your account. Our hosting providers may keep it in short-lived
+      network logs.
+    </p>
+
+    <h3>1.10 What we don't collect</h3>
+    <ul>
+      <li>Your location. (Your time zone is the closest we get.)</li>
+      <li>Contacts, photos, camera, microphone, health data or browsing history.</li>
+      <li>Your advertising identifier (IDFA). LiveShot never shows the App Tracking Transparency prompt because it doesn't track you.</li>
+      <li>Anything you type for the AI. There is no chat or text box that reaches the AI service.</li>
+    </ul>
+
+    <h2>2. Why we use it</h2>
+    <table>
+      <thead><tr><th>Data</th><th>Why</th><th>Legal basis (EU/UK)</th></tr></thead>
+      <tbody>
+        <tr><td>Account ID, install ID, hashed secret</td><td>Keep you signed in without an account; keep your follows and settings</td><td>Contract (providing the app)</td></tr>
+        <tr><td>Sign in with Apple ID, email, name</td><td>Sync across devices, restore purchases, support</td><td>Contract</td></tr>
+        <tr><td>Push and Live Activity tokens, time zone, locale</td><td>Send the alerts and Live Activities you ask for, at the right local time, respecting quiet hours</td><td>Contract; iOS asks your permission for notifications</td></tr>
+        <tr><td>Follows and settings</td><td>Show and alert you about the players you choose; hide scores when you ask</td><td>Contract</td></tr>
+        <tr><td>Alert history</td><td>No duplicate alerts; catch missed finals</td><td>Legitimate interests (reliable alerts)</td></tr>
+        <tr><td>Purchase status and events</td><td>Unlock Pro; handle renewals, refunds and audits</td><td>Contract; legal obligations (accounting)</td></tr>
+        <tr><td>Diagnostics, IP address</td><td>Find and fix crashes; keep the service secure</td><td>Legitimate interests (a working, secure app)</td></tr>
+        <tr><td>Usage analytics (once enabled)</td><td>Learn which features help, without identifying you</td><td>Legitimate interests</td></tr>
+      </tbody>
+    </table>
+    <aside class="draft-note">The legal-basis column is a judgement call, not advice. It's the usual mapping for an app like this; worth a lawyer's glance if the F-9 call happens.</aside>
+
+    <h2>3. Who helps us run LiveShot</h2>
+    <p>We share only what each service needs to do its job for us. We don't sell your data or share it for advertising.</p>
+    <table>
+      <thead><tr><th>Service</th><th>What they get</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Apple</strong></td><td>Sign in with Apple data, push and Live Activity tokens, purchase records</td><td>Sign-in, push delivery, App Store payments</td></tr>
+        <tr><td><strong>DigitalOcean</strong></td><td>All app data (our servers and database)</td><td>Hosting, in the United States</td></tr>
+        <tr><td><strong>Upstash</strong></td><td>Short-lived cached data and job queues</td><td>Fast caching and background jobs</td></tr>
+        <tr><td><strong>Cloudflare (R2)</strong></td><td>Your IP address when the app loads a player photo</td><td>Serving player photos</td></tr>
+        <tr><td><strong>RevenueCat</strong></td><td>Your LiveShot account ID and your App Store purchases</td><td>Managing LiveShot Pro</td></tr>
+        <tr><td><strong>Sentry</strong></td><td>Crash and performance reports (section 1.7)</td><td>Fixing crashes</td></tr>
+        <tr><td><strong>Better Stack</strong></td><td>Server traces (section 1.7)</td><td>Server monitoring</td></tr>
+        <tr><td><strong>TelemetryDeck</strong> (once enabled)</td><td>Anonymous usage events (section 1.8)</td><td>Product analytics</td></tr>
+        <tr><td><strong>Anthropic</strong></td><td>Match data only: players, scores, results, rankings, schedules, stats and venue weather. No user data</td><td>Writing briefings, Playbacks and the Daily Digest</td></tr>
+        <tr><td><strong>Goalserve</strong></td><td>Nothing about you</td><td>Live scores and match data</td></tr>
+        <tr><td><strong>Open-Meteo</strong></td><td>Nothing about you (only tournament locations)</td><td>Weather at the venue</td></tr>
+      </tbody>
+    </table>
+    <aside class="draft-note">Confirm before publishing: Redis provider (the prod spec comments say Upstash; CLAUDE.md allows DO Managed Redis), Better Stack actually configured as the OTLP target (FER-986), and that the Cloudflare R2 mirror is live (FER-1113). Each provider should have a data processing agreement you've accepted (most do in their dashboard terms).</aside>
+
+    <h2>4. AI-generated content</h2>
+    <p>
+      Briefings, Playbacks and the Daily Digest are written by AI (Anthropic's Claude) on our server.
+      We send it match data only: player names, scores, results, rankings, schedules, statistics and
+      the weather at the venue. We never send your account, your follows, your settings or anything
+      about you. Each piece is written once per match or edition, not per person. The app marks this
+      text as AI-generated.
+    </p>
+    <aside class="draft-note">Confirm the "AI-generated" label ships on every AI surface in 1.0 (I-44) before keeping the last sentence.</aside>
+
+    <h2>5. News and other sites</h2>
+    <p>
+      Headlines come from ESPN's public feed, through our server. The app doesn't contact ESPN until you
+      open a story. Then ESPN's page opens inside the app in Safari, and ESPN's own privacy policy
+      applies to that page. We don't add tracking codes to ESPN's links.
+    </p>
+
+    <h2>6. Highlights (YouTube)</h2>
+    <aside class="draft-note">Keep this section out of the published policy until the release that turns Highlights on (it's off in 1.0; compliance pack O-17 §3). Publish it the same day, before the server switch flips.</aside>
+    <p>
+      <strong>Highlights (YouTube).</strong> LiveShot uses YouTube API Services to find and play official
+      tennis clips. Clips play in YouTube's embedded player. When the player loads, YouTube (Google)
+      receives basic information from your device, such as your IP address, device and browser details,
+      and what you watch. YouTube uses it to deliver the video, apply regional restrictions, prevent
+      abuse, and serve and measure YouTube's own ads, which may appear in the player. YouTube may place
+      cookies or similar technology in the player; LiveShot clears them when you close the app.
+      LiveShot does not receive or store any YouTube account data about you. Google's use of this
+      information is described in the Google Privacy Policy:
+      <a href="http://www.google.com/policies/privacy">http://www.google.com/policies/privacy</a>.
+    </p>
+    <p>When Highlights ships, add this row to the table in section 3:</p>
+    <table>
+      <thead><tr><th>Service</th><th>What they get</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>YouTube (Google)</strong></td><td>IP address, device and browser details, and playback activity, collected by YouTube's player when you open Highlights. No LiveShot account data</td><td>Play official clips; YouTube serves and measures its own ads</td></tr>
+      </tbody>
+    </table>
+
+    <h2>7. How long we keep it</h2>
+    <ul>
+      <li><strong>Account, device, follows and settings:</strong> until you erase or delete your account.</li>
+      <li><strong>Push tokens Apple reports as invalid:</strong> marked unusable right away; deleted with your account.</li>
+      <li><strong>Alert history:</strong> [period], then deleted.</li>
+      <li><strong>Purchase events:</strong> kept after you delete your account, with the link to your account removed, for [period] for accounting, refunds and fraud checks.</li>
+      <li><strong>Crash reports:</strong> up to 90 days at Sentry. <strong>Server traces:</strong> up to [period] at Better Stack.</li>
+      <li><strong>Anonymous accounts that stop being used:</strong> [policy].</li>
+    </ul>
+    <aside class="draft-note">Decisions needed, none of which the code does today: (1) alert history retention (no prune job exists for the Delivery / DigestDelivery tables; suggest 90 days); (2) purchase-event retention after deletion (RevenueCatEvent keeps the raw payload with user set to null; your accountant will say how long, often 7 years); (3) whether to delete anonymous accounts after, say, 18 months without activity; (4) confirm the Sentry and Better Stack retention periods on your plans.</aside>
+
+    <h2>8. Your controls</h2>
+    <ul>
+      <li><strong>Notifications and Live Activities:</strong> iOS Settings, plus My LiveShot &gt; Notifications for each alert type and quiet hours.</li>
+      <li><strong>Spoiler Mode:</strong> My LiveShot &gt; Spoiler Mode.</li>
+      <li><strong>Erase everything (no sign-in):</strong> My LiveShot &gt; Erase data on this iPhone.</li>
+      <li><strong>Delete your account (signed in with Apple):</strong> My LiveShot &gt; Signed in with Apple &gt; Delete account. This also cuts LiveShot's link to your Apple ID.</li>
+    </ul>
+    <p>
+      Erasing or deleting removes your account, follows, settings, devices, Live Activity tokens and
+      alert history from our server right away. It can't be undone. It doesn't cancel a subscription:
+      do that in iOS Settings &gt; your name &gt; Subscriptions. You can also email us and we'll delete
+      your data within [30] days.
+    </p>
+
+    <h2>9. Your rights</h2>
+    <p>Depending on where you live, you may have the right to:</p>
+    <ul>
+      <li><strong>Access</strong> the data we hold about you, and get a copy in a portable format (we export follows and settings as JSON).</li>
+      <li><strong>Correct</strong> data that's wrong.</li>
+      <li><strong>Delete</strong> your data (section 8 does it instantly).</li>
+      <li><strong>Object to or restrict</strong> some uses, such as diagnostics.</li>
+      <li><strong>Complain</strong> to your data protection authority.</li>
+    </ul>
+    <p>
+      If you live in California or another US state with a privacy law: we don't sell your personal
+      information, we don't share it for cross-context behavioral advertising, we don't use sensitive
+      personal information, and we won't treat you differently for using your rights.
+    </p>
+    <p>Email <a href="mailto:support@liveshotapp.com">support@liveshotapp.com</a> to use any of these rights.</p>
+    <aside class="draft-note">How do we verify a request from an anonymous user who emails us? There's no in-app "copy account ID" today. Options: ask them to use Erase in the app (instant, self-serve), or add a support code to Settings &gt; About later. The JSON export is a manual job today; fine at launch volume.</aside>
+
+    <h2>10. Children</h2>
+    <p>
+      LiveShot is a general-audience app. It isn't directed at children under 13, and we don't knowingly
+      collect data from them. If you think a child has used LiveShot, email us and we'll delete the data.
+    </p>
+
+    <h2>11. Security</h2>
+    <ul>
+      <li>Everything between the app and our servers is encrypted (HTTPS and secure WebSockets).</li>
+      <li>Your account secret lives in the iPhone Keychain, set to never leave the device; our server keeps only a hash.</li>
+      <li>Sign-in tokens are short-lived: 15 minutes, renewed for up to 30 days.</li>
+      <li>Our database is a managed PostgreSQL service with encryption at rest.</li>
+    </ul>
+    <aside class="draft-note">The current live policy says Apple refresh tokens are stored in plaintext "today" with a ticket to encrypt them. They still are (apps/users/models.py: apple_refresh_token, and push tokens likewise). Either add column encryption before launch or keep an honest line about it; don't publish a stronger claim than the code supports.</aside>
+
+    <h2>12. Where your data is processed</h2>
+    <p>
+      Our servers are in the United States (DigitalOcean, New York). If you use LiveShot from elsewhere,
+      your data is transferred to and processed in the United States. Our service providers use standard
+      contractual protections for these transfers.
+    </p>
+    <aside class="draft-note">"Standard contractual protections" assumes each provider's DPA includes the EU Standard Contractual Clauses / UK addendum (DigitalOcean, Sentry, RevenueCat and Cloudflare publish these). Confirm, or soften the sentence.</aside>
+
+    <h2>13. Changes</h2>
+    <p>
+      When this policy changes, we update the date at the top. If a change matters, we'll tell you in
+      the app before it takes effect.
+    </p>
+
+    <h2>14. Contact</h2>
+    <p>
+      Fernando Guimaraes, LiveShot · <a href="mailto:support@liveshotapp.com">support@liveshotapp.com</a>.
+      We reply within 7 days.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple EULA</a>
+      <a href="mailto:support@liveshotapp.com">support@liveshotapp.com</a>
+    </div>
+    <p>LiveShot is not affiliated with or endorsed by the ATP, WTA, ITF or any tournament.</p>
+    <p>© 2027 Fernando Guimaraes</p>
+  </footer>
+</body>
+</html>
