@@ -1,132 +1,121 @@
 # liveshotapp.com
 
-Static website for LiveShot — landing page + privacy + terms + support.
-Vanilla HTML/CSS, no build step. Served via GitHub Pages on the custom
-domain `liveshotapp.com`.
+Static website for LiveShot: landing page, privacy, terms, support, and the
+share landing for links shared from the app. Vanilla HTML/CSS/JS, no build
+step. Served by GitHub Pages on the custom domain `liveshotapp.com`.
 
 ## Structure
 
 ```
 .
-├── index.html              landing page
+├── index.html              landing page (1.0 copy, FER-1055)
 ├── privacy/index.html      privacy policy (App Store URL)
-├── terms/index.html        terms of use   (App Store URL)
+├── terms/index.html        terms of use, links Apple's EULA (App Store URL)
 ├── support/index.html      FAQ + support email (App Store URL)
-├── 404.html                missing-page fallback
+├── 404.html                missing-page fallback AND the share landing (below)
+├── assets/style.css        shared styles (light + dark)
+├── assets/site.js          APP_STORE_URL + API_BASE, App Store button upgrade
+├── assets/share.js         share-landing router, fetch, spoiler guard
+├── assets/img/             app icon (favicon, touch icon, OG image)
+├── tools/                  local checks (not part of the site)
 ├── CNAME                   GitHub Pages custom domain → liveshotapp.com
 ├── robots.txt              crawler config
-├── sitemap.xml             URL list for search engines
-└── assets/style.css        shared styles
+└── sitemap.xml             URL list for search engines
 ```
 
-The four URLs Apple's App Review will click are:
+The four URLs App Review opens. Each must return 200 before submission:
 
 - `https://liveshotapp.com/`
 - `https://liveshotapp.com/privacy/`
 - `https://liveshotapp.com/terms/`
 - `https://liveshotapp.com/support/`
 
-All must return 200 before submission or the listing will be rejected.
+## Copy rules (1.0)
 
----
+The landing and support copy mirror `liveshot-ios/app-store-listing.md`
+(FER-1059). Keep them in step:
 
-## One-time setup (do this once, then forget)
+- Name only what the 1.0 build does. No chat, simulator, projections, win
+  probability, widgets, Apple Watch, Android or pickleball.
+- No event or Slam names and no tour marks in titles, meta tags or headings.
+  ATP, WTA and ITF appear only descriptively in body copy and in the
+  non-affiliation line, which is in every footer.
+- "No ads. No tracking." holds only while Highlights is hidden (licensing L10).
+  The release that turns Highlights on switches to "We don't sell ads. We
+  don't track you." (`launch-v1/specs/highlights-compliance-pack.md` §1), and
+  Highlights never sits near "no ads" wording. `404.html` serves `/h/` reel
+  links, so it carries no "no ads" wording at all.
+- No real player photos anywhere on the site (F-8).
+- Lime (`#CAFF00`) is never a letter on a light background; light mode uses
+  `--accent-text` (olive).
 
-### 1. Create the GitHub repo
+`tools/check_site.sh` enforces these (plus the footer and © year) and checks
+the four URLs. Run it before every push.
+
+## Share landing (`/match/{id}`, `/h/{id}`)
+
+The app shares `https://liveshotapp.com/match/{uuid}` (and, once Highlights
+ships, `https://liveshotapp.com/h/{uuid}`). Pages has no such files, so it
+serves `404.html` (with HTTP status 404, which people never see).
+`assets/share.js` turns that page into the share landing:
+
+1. An inline script adds `.route-share` before first paint, so a share link
+   never flashes the 404 copy.
+2. `share.js` validates the id as a UUID (anything else → the plain 404).
+3. It renders a generic state ("A match on LiveShot"), then asks the backend
+   `GET {API_BASE}/share/matches/{id}/` (or `/share/reels/{id}/`) with a 4 s
+   timeout and upgrades to the player names and the event.
+4. **Never a score, a result, a winner or a status.** The contract carries
+   none, and `share.js` distrusts the whole payload if any string looks like a
+   score or a result. API strings only reach the page through `textContent`.
+5. Buttons: "Open in LiveShot" (`liveshot://match/{id}`, matches only) and
+   the App Store button.
+
+Crawlers don't run JavaScript, so the Open Graph tags on `404.html` stay
+generic. iMessage gets its rich preview from the app's share sheet.
+
+### On release day
+
+- Set `APP_STORE_URL` in `assets/site.js` to the listing URL
+  (`https://apps.apple.com/app/id<NUMBER>`). Until then every App Store
+  button reads "Coming soon to the App Store" and links nowhere.
+- The backend must allow CORS from `https://liveshotapp.com` (and `www`) on
+  `/share/*`, and `api.liveshotapp.com` must be live.
+
+### Universal Links (not set up yet)
+
+The iOS app claims `applinks:liveshotapp.com`, but the
+`apple-app-site-association` file is only served by the backend (api domain),
+not by this site, so shared links open this page instead of the app. To fix:
+add `.well-known/apple-app-site-association` here (Pages needs a `.nojekyll`
+file or a `_config.yml` `include` to publish a dot-folder) with the app id
+`<TEAM_ID>.com.fernandodevelopment.liveshot` and the paths `/match/*` (add
+`/h/*` only once the app routes it).
+
+## Local preview and tests
 
 ```bash
-cd /Users/fernando/Documents/GitHub/LiveShot/liveshot-website
-git init -b main
-git add .
-git commit -m "Initial site"
-gh repo create ferguimara/liveshot-website --public --source=. --remote=origin --push
+python3 -I tools/serve.py --port 8000          # serves like Pages (404.html for unknown paths)
+tools/check_site.sh                            # copy lint + footer + the 4 URLs
+node --test tools/share.test.js                # share.js / site.js unit tests
+tools/e2e_share.sh                             # headless Chrome scenarios vs a stub API
+SHOTS_DIR=/tmp/shots tools/e2e_share.sh        # ...plus phone/desktop screenshots
 ```
 
-### 2. Enable GitHub Pages
-
-In the new repo's settings:
-**Settings → Pages → Build and deployment**
-- Source: **Deploy from a branch**
-- Branch: **main** / **/ (root)**
-- Custom domain: **liveshotapp.com**
-- Tick **Enforce HTTPS** (it'll be available a few minutes after the cert provisions)
-
-The `CNAME` file in the repo already tells GitHub the custom domain.
-
-### 3. DNS at your registrar
-
-Add **four A records** at the apex (`@`) pointing to GitHub Pages's IPs:
-
-```
-@   A   185.199.108.153
-@   A   185.199.109.153
-@   A   185.199.110.153
-@   A   185.199.111.153
-```
-
-And one **CNAME** for `www`:
-
-```
-www CNAME ferguimara.github.io.
-```
-
-(Replace `ferguimara` with your actual GitHub username if different.)
-
-DNS propagation usually takes 15-30 min. You can check with:
-
-```bash
-dig liveshotapp.com +short
-# should return the four GitHub IPs above
-```
-
-### 4. Verify
-
-Once DNS resolves and the GitHub Pages cert is issued (usually 5-10 min after
-DNS is live), all four URLs should return 200:
-
-```bash
-for path in / /privacy/ /terms/ /support/; do
-  echo -n "https://liveshotapp.com$path → "
-  curl -sI "https://liveshotapp.com$path" | head -1
-done
-```
-
----
+`tools/stub_api.py` stubs the backend share API (success, 404, slow, hostile
+and spoiler payloads). `tools/serve.py --api http://127.0.0.1:8001` points the
+share page at it. `python3 -m http.server` can't test the share landing: it
+returns its own 404 page for unknown paths.
 
 ## Updating content
 
-Just edit the HTML and push. GitHub Pages re-deploys within a minute.
+Edit the HTML and push to `main`; GitHub Pages redeploys within a minute.
+The privacy/terms HTML is the source of truth. The
+`liveshot-backend/docs/legal/*.md` files are historical drafts.
 
-```bash
-git add privacy/index.html
-git commit -m "Update privacy policy retention window"
-git push
-```
+## One-time setup (done)
 
-The privacy/terms HTML is the **source of truth** going forward. The
-`liveshot-backend/docs/legal/*.md` files in the backend repo are now
-historical drafts — keep editing the HTML here.
-
----
-
-## Local preview
-
-Open `index.html` directly in a browser, or run a local server:
-
-```bash
-python3 -m http.server 8000 --directory .
-# → http://localhost:8000
-```
-
-Note that with absolute paths (`<a href="/privacy/">`) you need the
-local server — `file://` URLs won't resolve them.
-
----
-
-## Future polish (post-launch)
-
-- App Store badge image once the listing goes live
-- Screenshots in the landing hero
-- OG image (currently we ship without one)
-- Open Graph / Twitter card images for richer link previews
-- Cache-busting query string on `style.css` for hard updates
+GitHub Pages: **Settings → Pages**, deploy from `main` / root, custom domain
+`liveshotapp.com`, Enforce HTTPS. DNS: four `A` records at `@` for
+`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
+and `www CNAME ferguimara.github.io.`
