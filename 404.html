@@ -2,35 +2,77 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Not found — LiveShot</title>
+  <title>LiveShot</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%BE%3C/text%3E%3C/svg%3E">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="LiveShot: free live tennis scores without spoilers.">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <!-- Pages serves this file for every unknown path, including shared links.
+       Crawlers don't run JS, so these tags stay generic: never a name, never
+       a score. (iMessage gets its rich preview from the app's share sheet.) -->
+  <meta property="og:title" content="LiveShot">
+  <meta property="og:description" content="Free live tennis scores without spoilers.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://liveshotapp.com/assets/img/icon-512.png">
+  <meta name="twitter:card" content="summary">
+  <!-- Empty in production (share.js uses https://api.liveshotapp.com).
+       tools/serve.py fills it in for local testing. -->
+  <meta name="liveshot-api" content="">
+
+  <link rel="icon" type="image/png" href="/assets/img/icon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
   <link rel="stylesheet" href="/assets/style.css">
+  <script>
+    // Before first paint: a shared-link path shows the share layout, not the
+    // 404 copy. share.js validates the id and switches back if it's bad.
+    if (/^\/(match|h)\/[^/]+\/?$/.test(location.pathname)) {
+      document.documentElement.classList.add('route-share');
+    }
+  </script>
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/share.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a href="/" class="brand">Live<span class="dot">Shot</span></a>
-    <nav class="nav">
+    <a href="/" class="brand"><img src="/assets/img/icon-64.png" alt="" width="28" height="28"><span>Live<span class="dot">Shot</span></span></a>
+    <nav class="nav" aria-label="Site">
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
     </nav>
   </header>
 
-  <main class="error-page">
+  <main id="not-found" class="error-page">
     <h1>404</h1>
     <p>The page you're looking for doesn't exist.</p>
     <a class="btn btn-primary" href="/">Back to LiveShot</a>
   </main>
 
+  <main id="share" class="share" aria-live="polite">
+    <p class="kicker">Shared from LiveShot</p>
+    <div class="share-card">
+      <p class="event" id="share-event"></p>
+      <h1 id="share-title">A match on LiveShot</h1>
+    </div>
+    <p class="note" id="share-note">The score lives in the app, so nothing here gives the result away.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" id="share-open" href="/" hidden>Open in LiveShot</a>
+      <span class="btn btn-soon" data-app-store>Coming soon to the App Store</span>
+    </div>
+    <p class="about">LiveShot: free live tennis scores without spoilers, for iPhone.</p>
+  </main>
+
   <footer class="site-footer">
     <div class="footer-links">
+      <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
-      <a href="/support/">Support</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple EULA</a>
       <a href="mailto:support@liveshotapp.com">support@liveshotapp.com</a>
     </div>
-    <div>© 2026 Fernando Guimaraes. Built for tennis fans.</div>
+    <p>LiveShot is not affiliated with or endorsed by the ATP, WTA, ITF or any tournament.</p>
+    <p>© 2027 Fernando Guimaraes</p>
   </footer>
 </body>
 </html>

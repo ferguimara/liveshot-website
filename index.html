@@ -2,26 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>LiveShot — Real-time tennis, with depth</title>
+  <title>LiveShot: tennis scores without spoilers</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Real-time ATP, WTA, ITF & Junior scores with AI match context, Live Activities, and spoiler-free notifications. Built for tennis fans who want depth.">
+  <meta name="description" content="Free live tennis scores, score alerts and a Spoiler Mode you can trust. No account needed. LiveShot Pro adds every briefing, the full Playback and unlimited follows.">
   <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 
   <!-- Open Graph / social -->
-  <meta property="og:title" content="LiveShot — Real-time tennis, with depth">
-  <meta property="og:description" content="Real-time ATP, WTA, ITF & Junior scores with AI match context, Live Activities, and spoiler-free notifications.">
+  <meta property="og:title" content="LiveShot: tennis scores without spoilers">
+  <meta property="og:description" content="Free live tennis scores, score alerts and a Spoiler Mode you can trust. No account needed.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://liveshotapp.com">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://liveshotapp.com/">
+  <meta property="og:image" content="https://liveshotapp.com/assets/img/icon-512.png">
+  <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%BE%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="/assets/img/icon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
   <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a href="/" class="brand">Live<span class="dot">Shot</span></a>
-    <nav class="nav">
+    <a href="/" class="brand"><img src="/assets/img/icon-64.png" alt="" width="28" height="28"><span>Live<span class="dot">Shot</span></span></a>
+    <nav class="nav" aria-label="Site">
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
@@ -29,66 +32,130 @@
   </header>
 
   <main>
-    <section class="hero">
-      <span class="hero-badge">🎾 Built for the 2026 French Open</span>
-      <h1>Real-time tennis,<br><span class="accent">with depth.</span></h1>
-      <p class="tagline">
-        ATP, WTA, ITF, and Juniors — sorted by a Hotness Score so the
-        most compelling matches always rise to the top. AI match context.
-        Live Activities. Spoiler-free notifications.
-      </p>
-      <div class="cta-row">
-        <!-- App Store link will live here once submission is approved. -->
-        <a class="btn btn-primary" href="#features">See what's inside</a>
-        <a class="btn btn-ghost" href="/support/">Get support</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="kicker">Tennis scores without spoilers</p>
+        <h1 id="hero-title">Every match on tour.<br><span class="accent">Nothing spoiled.</span></h1>
+        <p class="tagline">
+          Free live tennis scores from the men's and women's tours down to
+          Challenger and ITF events. Hide any score you plan to watch later.
+          It stays hidden in the app, in your alerts and on your Lock Screen
+          until you choose to reveal it.
+        </p>
+        <div class="cta-row">
+          <span class="btn btn-soon" data-app-store>Coming soon to the App Store</span>
+          <a class="btn btn-ghost" href="#free">What's free</a>
+        </div>
+        <p class="promise">Free · No account · No ads · No tracking</p>
+      </div>
+
+      <figure class="scorecard" aria-label="A live match card with the score covered by Spoiler Mode until you tap Reveal.">
+        <div class="card-head" aria-hidden="true">
+          <span><span class="live-dot"></span>Live · Set 3</span>
+          <span>Spoiler Mode</span>
+        </div>
+        <div class="rows" aria-hidden="true">
+          <div class="row"><span class="avatar">YP</span><span class="name">Your player</span></div>
+          <div class="row"><span class="avatar">OP</span><span class="name">Opponent</span></div>
+          <div class="shutter"><span class="reveal">Reveal</span></div>
+        </div>
+        <figcaption class="card-foot">The score waits for you. Tap Reveal when you're ready.</figcaption>
+      </figure>
+    </section>
+
+    <section id="free" class="section" aria-labelledby="free-title">
+      <h2 id="free-title">Free for everyone</h2>
+      <p class="lead">Every score at every event we cover is free. So are the alerts.</p>
+      <ul class="free-list">
+        <li><strong>Live scores</strong><span>Every match we cover, as it happens, with the most compelling ones on top. No account, no sign-in.</span></li>
+        <li><strong>Spoiler Mode</strong><span>For everything, or only for the players you choose. Scores stay covered until you tap Reveal.</span></li>
+        <li><strong>Score alerts</strong><span>Match start, set results, break points and final results for the players you follow, with quiet hours and spoiler-safe wording.</span></li>
+        <li><strong>A Live Activity</strong><span>On your Lock Screen and in the Dynamic Island. It starts on its own when a followed player's match begins.</span></li>
+        <li><strong>Follow 6 players</strong><span>From any tour, in any mix.</span></li>
+        <li><strong>Briefings and Playbacks</strong><span>Briefings on the day's top 5 matches, and the first paragraph of every Playback.</span></li>
+        <li><strong>The whole tournament</strong><span>Draws, order of play, rankings and player profiles.</span></li>
+        <li><strong>Headlines</strong><span>Tennis news, each headline linked to its publisher.</span></li>
+        <li><strong>Share cards</strong><span>A clean card for any match, to send to a friend.</span></li>
+      </ul>
+    </section>
+
+    <section id="voice" class="section" aria-labelledby="voice-title">
+      <h2 id="voice-title">The voice</h2>
+      <div class="voice">
+        <p>Before a big match, a short briefing tells you what is at stake.</p>
+        <p>After it, The Playback tells the story of how it was won: the breaks, the saved set points, the turning point.</p>
+        <p class="small">Briefings, Playbacks and the Daily Digest are AI-generated from the match data LiveShot holds.</p>
       </div>
     </section>
 
-    <section id="features" class="features">
-      <h2>Why LiveShot</h2>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="icon">✨</div>
-          <h3>What's at Stake</h3>
-          <p>AI-generated briefings on every match: ranking points on the line, defending points, H2H on this surface, recent form, the storylines that matter.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon">👥</div>
-          <h3>Behind this Match</h3>
-          <p>A second AI card unpacks the rivalry — how these two have met before, the surface dynamics, the moment from their last meeting you'd want to know.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon">🚫</div>
-          <h3>Spoiler Mode</h3>
-          <p>Planning to watch a replay? Toggle Spoiler Mode globally or per-player. Scores hide in the app and notifications get rewritten to drop the score.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon">📲</div>
-          <h3>Live Activities</h3>
-          <p>Follow your players — when their match starts, your lock screen and Dynamic Island stream the score automatically. No app open required.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon">🏆</div>
-          <h3>Every tour, one app</h3>
-          <p>ATP, WTA, ITF, and Juniors — sorted by Hotness so the most compelling matches always rise to the top. No more juggling four apps during a Slam.</p>
-        </div>
-        <div class="feature-card">
-          <div class="icon">🎨</div>
-          <h3>Polished, accessible</h3>
-          <p>Surface-coded scoreboards. Dark Mode is first-class. VoiceOver reads scores in natural language. Reduce Motion respected. WCAG AA throughout.</p>
-        </div>
-      </div>
+    <section id="pro" class="section" aria-labelledby="pro-title">
+      <h2 id="pro-title">LiveShot Pro</h2>
+      <p class="lead">Every score stays free. Pro adds the whole voice and takes the limits off.</p>
+
+      <table class="compare">
+        <caption class="visually-hidden">What Free and Pro include</caption>
+        <thead>
+          <tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">Free</th><th scope="col" class="pro">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Follows</th><td>6</td><td class="pro">Unlimited</td></tr>
+          <tr><th scope="row">Live Activities</th><td>1 at a time</td><td class="pro">Unlimited</td></tr>
+          <tr><th scope="row">Briefings</th><td>The day's top 5</td><td class="pro">Every match</td></tr>
+          <tr><th scope="row">The Playback</th><td>First paragraph</td><td class="pro">The full story</td></tr>
+          <tr><th scope="row">Daily Digest</th><td><span aria-hidden="true">–</span><span class="visually-hidden">Not included</span></td><td class="pro">Every match day</td></tr>
+          <tr><th scope="row">Scores and score alerts</th><td>Included</td><td class="pro">Included</td></tr>
+        </tbody>
+      </table>
+
+      <ul class="plans" aria-label="Plans">
+        <li class="featured">
+          <span class="plan-name">Annual</span>
+          <span class="price">$29.99 <span class="per">/year</span></span>
+          <span class="tag">14 days free</span>
+        </li>
+        <li>
+          <span class="plan-name">Monthly</span>
+          <span class="price">$3.99 <span class="per">/month</span></span>
+        </li>
+        <li>
+          <span class="plan-name">Lifetime</span>
+          <span class="price">$79.99 <span class="per">once</span></span>
+          <span class="tag">No subscription</span>
+        </li>
+      </ul>
+
+      <p class="fine-print">
+        Prices are in US dollars; the App Store shows your local price.
+        Payment is charged to your Apple ID. Subscriptions renew automatically
+        unless cancelled at least 24 hours before the end of the current period.
+        Manage or cancel in Settings &gt; Apple ID &gt; Subscriptions.
+        <a href="/terms/">Terms of Use</a> ·
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard EULA</a> ·
+        <a href="/privacy/">Privacy Policy</a>
+      </p>
+    </section>
+
+    <section id="privacy" class="section" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">No account. No ads. No tracking.</h2>
+      <ul class="privacy-list">
+        <li>LiveShot works without an account. It makes an anonymous one for your iPhone.</li>
+        <li>Sign in with Apple is optional. It only syncs your follows and purchases across devices.</li>
+        <li>LiveShot shows no ads and doesn't track you.</li>
+        <li>One tap in the app erases your data on our server.</li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-links">
+      <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
-      <a href="/support/">Support</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple EULA</a>
       <a href="mailto:support@liveshotapp.com">support@liveshotapp.com</a>
     </div>
-    <div>© 2026 Fernando Guimaraes. Built for tennis fans.</div>
+    <p>LiveShot is not affiliated with or endorsed by the ATP, WTA, ITF or any tournament.</p>
+    <p>© 2027 Fernando Guimaraes</p>
   </footer>
 </body>
 </html>
